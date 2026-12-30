@@ -1,11 +1,11 @@
-# ds-bar
+# DeepSeekBar
 
 [简体中文](README.md) | [English](README_EN.md)
 
 macOS 菜单栏小工具，实时显示 DeepSeek 平台用量：余额、今日 / 本月 / 累计消费、Token 构成、近 7 日 / 近一个月消费趋势。
 
-- 应用显示名 **ds-bar**（DeepSeek + bar）；菜单栏与弹层使用 DeepSeek 官方鲸鱼标志，App 图标为「鲸鱼 + 用量柱状图」（源文件 `Resources/icon/dsbar-icon.svg` → `scripts/make-icon.sh` → `Resources/AppIcon.icns`）。
-- 内部可执行文件名、SwiftPM 模块名、构建产物路径 `dist/DeepSeekBar.app`、`CFBundleIdentifier`（`com.zhliu.deepseekbar`）与钥匙串服务名保留 `DeepSeekBar`，用于兼容已注册的开机自启项与钥匙串授权；安装到程序文件夹后的应用为 `/Applications/ds-bar.app`。
+- 应用显示名 **DeepSeekBar**；菜单栏与弹层使用 DeepSeek 官方鲸鱼标志，App 图标为「鲸鱼 + 用量柱状图」（源文件 `Resources/icon/deepseekbar-icon.svg` → `scripts/make-icon.sh` → `Resources/AppIcon.icns`）。
+- 可执行文件名、SwiftPM 模块名、构建产物路径 `dist/DeepSeekBar.app`、`CFBundleIdentifier`（`com.zhliu.deepseekbar`）与钥匙串服务名统一为 `DeepSeekBar`；安装到程序文件夹后的应用为 `/Applications/DeepSeekBar.app`。
 - 开源协议：[MIT](LICENSE)（源码文件均带 `SPDX-License-Identifier: MIT` 头）。
 
 ## 功能
@@ -44,14 +44,14 @@ macOS 菜单栏小工具，实时显示 DeepSeek 平台用量：余额、今日 
 # 首次使用：创建本地自签名代码签名证书「DeepSeekBar Dev」（只需一次，保证钥匙串授权不随重打包失效）
 ./scripts/setup-signing.sh
 
-# 构建 release → 安装/替换 /Applications/ds-bar.app → 从该位置启动
+# 构建 release → 安装/替换 /Applications/DeepSeekBar.app → 从该位置启动
 ./scripts/install.sh
 
 # 仅重新安装现有 dist 产物（不重新构建）
 ./scripts/install.sh --no-build
 ```
 
-安装后「开机自动启动」的登录项会自动指向 `/Applications/ds-bar.app`。
+安装后「开机自动启动」的登录项会自动指向 `/Applications/DeepSeekBar.app`。
 
 ## 构建 / 运行 / 测试
 
@@ -60,7 +60,7 @@ macOS 菜单栏小工具，实时显示 DeepSeek 平台用量：余额、今日 
 swift run DeepSeekBarSelfTest
 # 或沿用 SwiftPM 原生构建后端：swift run --build-system native DeepSeekBarSelfTest
 
-# 重新生成 App 图标（需要 Google Chrome；仅修改 Resources/icon/dsbar-icon.svg 后需要）
+# 重新生成 App 图标（需要 Google Chrome；仅修改 Resources/icon/deepseekbar-icon.svg 后需要）
 ./scripts/make-icon.sh
 
 # 仅打包到 dist/DeepSeekBar.app（不安装）
@@ -68,7 +68,7 @@ swift run DeepSeekBarSelfTest
 open dist/DeepSeekBar.app
 
 # 用 mock 数据启动（不登录也能看界面）
-DEEPSEEKBAR_MOCK=1 /Applications/ds-bar.app/Contents/MacOS/DeepSeekBar
+DEEPSEEKBAR_MOCK=1 /Applications/DeepSeekBar.app/Contents/MacOS/DeepSeekBar
 
 # 无界面预览：把弹层各状态与设置页渲染成 PNG
 BIN="$(swift build --show-bin-path)/DeepSeekBar"
@@ -85,14 +85,14 @@ LICENSE                          MIT 开源协议
 README.md / README_EN.md         中文 / 英文文档
 .gitignore                       忽略 .build、dist、.DS_Store、Xcode 用户数据
 Resources/
-  Info.plist                     LSUIElement=true，bundle id com.zhliu.deepseekbar，显示名 ds-bar
+  Info.plist                     LSUIElement=true，bundle id com.zhliu.deepseekbar，显示名 DeepSeekBar
   AppIcon.icns                   应用图标（由 scripts/make-icon.sh 生成）
-  icon/dsbar-icon.svg            App 图标源文件（鲸鱼 + 用量柱状图）
+  icon/deepseekbar-icon.svg            App 图标源文件（鲸鱼 + 用量柱状图）
 scripts/
   setup-signing.sh               创建本地自签名代码签名证书「DeepSeekBar Dev」（只需一次）
   make-icon.sh                   用无头 Chrome 渲染 SVG → iconset → AppIcon.icns
   bundle.sh                      构建并组装 dist/DeepSeekBar.app（固定身份签名，缺失时回退 ad-hoc）
-  install.sh                     构建并替换 /Applications/ds-bar.app，然后从该位置启动
+  install.sh                     构建并替换 /Applications/DeepSeekBar.app，然后从该位置启动
 Sources/DeepSeekBarCore/         纯逻辑库（无 UI 依赖，可单测）
   Models.swift                   API DTO、FlexDecimal、领域快照模型（含 lifetime）
   PlatformClient.swift           平台接口客户端（请求头、信封校验、错误映射、中英文错误文案）

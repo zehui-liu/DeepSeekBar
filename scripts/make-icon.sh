@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Renders Resources/icon/dsbar-icon.svg to Resources/AppIcon.icns (via headless Chrome + iconutil).
+# Renders Resources/icon/deepseekbar-icon.svg to Resources/AppIcon.icns (via headless Chrome + iconutil).
 # Usage: scripts/make-icon.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 CHROME="${CHROME_BIN:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-SVG="$PWD/Resources/icon/dsbar-icon.svg"
+SVG="$PWD/Resources/icon/deepseekbar-icon.svg"
 OUT="Resources/AppIcon.icns"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

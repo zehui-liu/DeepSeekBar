@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Builds (unless --no-build) and installs the app into /Applications/ds-bar.app,
+# Builds (unless --no-build) and installs the app into /Applications/DeepSeekBar.app,
 # then relaunches it from there. The launch-at-login item is re-pointed to the
 # installed copy automatically by macOS (same bundle id + signature).
 # Usage: scripts/install.sh [--no-build]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-TARGET="/Applications/ds-bar.app"
+TARGET="/Applications/DeepSeekBar.app"
 
 if [ "${1:-}" != "--no-build" ]; then
   ./scripts/bundle.sh release
