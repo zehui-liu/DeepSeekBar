@@ -1,0 +1,11 @@
+# SwiftPM / build outputs
+.build/
+dist/
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Xcode user data
+*.xcodeproj
+xcuserdata/
