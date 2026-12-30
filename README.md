@@ -8,6 +8,20 @@ macOS 菜单栏小工具，实时显示 DeepSeek 平台用量：余额、今日 
 - 可执行文件名、SwiftPM 模块名、构建产物路径 `dist/DeepSeekBar.app`、`CFBundleIdentifier`（`com.zhliu.deepseekbar`）与钥匙串服务名统一为 `DeepSeekBar`；安装到程序文件夹后的应用为 `/Applications/DeepSeekBar.app`。
 - 开源协议：[MIT](LICENSE)（源码文件均带 `SPDX-License-Identifier: MIT` 头）。
 
+## 截图
+
+> 以下截图使用内置演示数据（`DEEPSEEKBAR_MOCK=1`）生成，不包含任何真实账号信息。
+
+<p align="center">
+  <img src="docs/screenshots/menubar.png" width="220" alt="菜单栏：鲸鱼图标 + 余额文案">
+</p>
+
+| 今日 | 本月（近一个月趋势） |
+| :-: | :-: |
+| <img src="docs/screenshots/popover-today.png" width="330" alt="今日弹层"> | <img src="docs/screenshots/popover-month.png" width="330" alt="本月弹层"> |
+| **累计** | **设置** |
+| <img src="docs/screenshots/popover-cumulative.png" width="330" alt="累计弹层"> | <img src="docs/screenshots/settings.png" width="330" alt="设置"> |
+
 ## 功能
 
 - **菜单栏**：显示「今日消费 + 余额 / 仅余额 / 仅今日消费 / 本月消费」四种样式（设置里切换，带实时预览）；快照非当天（离线/过期）时自动改为日期/月份标注，不再误标「今日/本月」。
@@ -84,6 +98,7 @@ Package.swift                    SwiftPM 清单（macOS 14+，tools 6.0，MIT）
 LICENSE                          MIT 开源协议
 README.md / README_EN.md         中文 / 英文文档
 .gitignore                       忽略 .build、dist、.DS_Store、Xcode 用户数据
+docs/screenshots/                README 截图（内置演示数据，已脱敏）
 Resources/
   Info.plist                     LSUIElement=true，bundle id com.zhliu.deepseekbar，显示名 DeepSeekBar
   AppIcon.icns                   应用图标（由 scripts/make-icon.sh 生成）
